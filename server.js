@@ -1,312 +1,193 @@
 /**
-
+ * server.js — API REST do portfólio com MySQL
  *
- *  GET    /api/projects          → lista todos os projetos
- *  GET    /api/projects/:id      → retorna um projeto pelo id
- *  POST   /api/projects          → cria um novo projeto
- *  PUT    /api/projects/:id      → atualiza um projeto existente
- *  DELETE /api/projects/:id      → remove um projeto
+ *  Instale as dependências:
+ *    npm install express cors mysql2
  *
- *  GET    /api/skills            → lista todas as competências técnicas
- *  POST   /api/skills            → adiciona uma competência
- *  PUT    /api/skills/:id        → atualiza uma competência
- *  DELETE /api/skills/:id        → remove uma competência
+ *  Configure suas credenciais abaixo (ou use variáveis de ambiente).
  *
- *  GET    /api/profile           → retorna os dados públicos do perfil
- *
- * Instalação:
- *   npm install express cors
- *   node server.js
- *
- * O servidor sobe em http://localhost:3000
+ *  Depois rode:
+ *    node server.js
  */
 
-const express = require('express');
-const cors    = require('cors');
+const express  = require('express');
+const cors     = require('cors');
+const mysql    = require('mysql2/promise');
 
 const app  = express();
 const PORT = 3000;
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static('.'));   // serve index.html, style.css, scripts.js
 
 // ═══════════════════════════════════════════════════════════
-//  Dados em memória
+//  Conexão com o banco
 // ═══════════════════════════════════════════════════════════
+const pool = mysql.createPool({
+    host:     process.env.DB_HOST     || 'localhost',
+    user:     process.env.DB_USER     || 'root',       // seu usuário MySQL
+    password: process.env.DB_PASS     || 'sua_senha',  // sua senha MySQL
+    database: process.env.DB_NAME     || 'portfolio_db',
+    waitForConnections: true,
+    connectionLimit:    10
+});
 
-let projects = [
-    {
-        id: 1,
-        title: "Banana Website",
-        description: "Site institucional / demonstração hospedado no Vercel. Criado para praticar Next.js com deploy automatizado.",
-        category: "web",
-        tech: ["Next.js", "Vercel"],
-        links: {
-            demo: "https://site-da-banana-qk1g.vercel.app",
-            github: null
-        }
-    },
-    {
-        id: 2,
-        title: "API de Processamento — Censo SJC",
-        description: "Pipeline ETL que coleta, processa e expõe dados do censo de São José dos Campos via API Flask. Projeto desenvolvido na FATEC no 1º semestre.",
-        category: "api",
-        tech: ["Python", "Flask", "ETL"],
-        links: {
-            demo: null,
-            github: "https://github.com/FATCK06/ProjectAPI_FirstSemester"
-        }
-    }
-];
-
-let skills = [
-    { id: 1, title: "Frontend",                  items: "HTML5, CSS3, JavaScript (ES6+), React, TypeScript" },
-    { id: 2, title: "Backend",                   items: "Node.js, Python (Flask/Django), REST APIs" },
-    { id: 3, title: "Banco de Dados",            items: "PostgreSQL, MySQL, MongoDB" },
-    { id: 4, title: "Outros",                    items: "Git, Docker, AWS, CI/CD" },
-    { id: 5, title: "Competências Linguísticas", items: "Inglês Avançado C1, Alemão Básico A1" }
-];
-
-const profile = {
-    name:     "Rodolfo F Venâncio",
-    role:     "Desenvolvedor de Software",
-    location: "Brasil, São José dos Campos",
-    email:    "rocraftr@gmail.com",
-    whatsapp: null,          // preencha se quiser expor
-    bio:      "Desenvolvedor focado em entregar soluções práticas, eficientes e de alto desempenho. Domino tecnologias modernas e valorizo boas práticas, arquitetura limpa e experiência do usuário. Estou cursando Desenvolvimento de Sistemas na FATEC de São José dos Campos, onde aprimoro continuamente minhas habilidades técnicas e interpessoais.",
-    github:   "https://github.com/Clown0o0",
-    linkedin: "https://br.linkedin.com/in/rodolfo-ferreira-836b5b229"
-};
-
-// ─── helpers ──────────────────────────────────────────────
-let nextProjectId = 3;
-let nextSkillId   = 6;
-
-function findProject(id) { return projects.find(p => p.id === Number(id)); }
-function findSkill(id)   { return skills.find(s => s.id === Number(id));   }
+// Testa a conexão ao iniciar
+pool.getConnection()
+    .then(conn => { conn.release(); console.log('✅  Conectado ao MySQL'); })
+    .catch(err  => { console.error('❌  Erro ao conectar:', err.message); process.exit(1); });
 
 // ═══════════════════════════════════════════════════════════
-//  ROTAS — PERFIL
+//  PERFIL
 // ═══════════════════════════════════════════════════════════
 
-/**
- * GET /api/profile
- * Retorna os dados públicos do desenvolvedor.
- *
- * Exemplo de resposta:
- * {
- *   "name": "Rodolfo F Venâncio",
- *   "role": "Desenvolvedor de Software",
- *   ...
- * }
- */
-app.get('/api/profile', (req, res) => {
-    res.json(profile);
+app.get('/api/profile', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM profile WHERE id = 1');
+        if (!rows.length) return res.status(404).json({ error: 'Perfil não encontrado.' });
+        res.json(rows[0]);
+    } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.put('/api/profile', async (req, res) => {
+    const { name, role, location, email, bio, github, linkedin } = req.body;
+    try {
+        await pool.query(
+            'UPDATE profile SET name=?, role=?, location=?, email=?, bio=?, github=?, linkedin=? WHERE id=1',
+            [name, role, location, email, bio, github, linkedin]
+        );
+        const [rows] = await pool.query('SELECT * FROM profile WHERE id = 1');
+        res.json({ message: 'Perfil atualizado.', profile: rows[0] });
+    } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
 // ═══════════════════════════════════════════════════════════
-//  ROTAS — PROJETOS
+//  COMPETÊNCIAS TÉCNICAS (skills)
 // ═══════════════════════════════════════════════════════════
 
-/**
- * GET /api/projects
- * Lista todos os projetos. Aceita query ?category=web ou ?category=api
- *
- * Exemplos:
- *   GET /api/projects
- *   GET /api/projects?category=api
- */
-app.get('/api/projects', (req, res) => {
-    const { category } = req.query;
-    const result = category
-        ? projects.filter(p => p.category === category)
-        : projects;
-    res.json({ total: result.length, projects: result });
+app.get('/api/skills', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM skills ORDER BY id');
+        res.json({ total: rows.length, skills: rows });
+    } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-/**
- * GET /api/projects/:id
- * Retorna um projeto pelo id numérico.
- *
- * Exemplo:
- *   GET /api/projects/1
- */
-app.get('/api/projects/:id', (req, res) => {
-    const project = findProject(req.params.id);
-    if (!project) return res.status(404).json({ error: 'Projeto não encontrado.' });
-    res.json(project);
-});
-
-/**
- * POST /api/projects
- * Cria um novo projeto.
- *
- * Body (JSON) obrigatório:
- * {
- *   "title":       "Nome do projeto",
- *   "description": "O que o projeto faz",
- *   "category":    "web" | "api",
- *   "tech":        ["React", "Node.js"],
- *   "links": {
- *     "demo":   "https://...",   (opcional)
- *     "github": "https://..."    (opcional)
- *   }
- * }
- */
-app.post('/api/projects', (req, res) => {
-    const { title, description, category, tech, links } = req.body;
-
-    if (!title || !description || !category) {
-        return res.status(400).json({
-            error: 'Campos obrigatórios: title, description, category.'
-        });
-    }
-
-    const newProject = {
-        id:          nextProjectId++,
-        title,
-        description,
-        category,
-        tech:        Array.isArray(tech) ? tech : [],
-        links:       links || { demo: null, github: null }
-    };
-
-    projects.push(newProject);
-    res.status(201).json({ message: 'Projeto criado com sucesso.', project: newProject });
-});
-
-/**
- * PUT /api/projects/:id
- * Atualiza parcialmente ou totalmente um projeto existente.
- *
- * Body (JSON) — envie apenas os campos que deseja alterar:
- * {
- *   "title":       "Novo título",
- *   "description": "Nova descrição",
- *   "tech":        ["Vue.js"]
- * }
- */
-app.put('/api/projects/:id', (req, res) => {
-    const project = findProject(req.params.id);
-    if (!project) return res.status(404).json({ error: 'Projeto não encontrado.' });
-
-    const allowed = ['title', 'description', 'category', 'tech', 'links'];
-    allowed.forEach(field => {
-        if (req.body[field] !== undefined) project[field] = req.body[field];
-    });
-
-    res.json({ message: 'Projeto atualizado com sucesso.', project });
-});
-
-/**
- * DELETE /api/projects/:id
- * Remove um projeto pelo id.
- *
- * Exemplo:
- *   DELETE /api/projects/2
- */
-app.delete('/api/projects/:id', (req, res) => {
-    const index = projects.findIndex(p => p.id === Number(req.params.id));
-    if (index === -1) return res.status(404).json({ error: 'Projeto não encontrado.' });
-
-    const removed = projects.splice(index, 1)[0];
-    res.json({ message: 'Projeto removido com sucesso.', project: removed });
-});
-
-// ═══════════════════════════════════════════════════════════
-//  ROTAS — COMPETÊNCIAS TÉCNICAS
-// ═══════════════════════════════════════════════════════════
-
-/**
- * GET /api/skills
- * Lista todas as competências técnicas.
- */
-app.get('/api/skills', (req, res) => {
-    res.json({ total: skills.length, skills });
-});
-
-/**
- * POST /api/skills
- * Adiciona uma nova competência técnica.
- *
- * Body (JSON):
- * {
- *   "title": "DevOps",
- *   "items": "Docker, Kubernetes, CI/CD"
- * }
- */
-app.post('/api/skills', (req, res) => {
+app.post('/api/skills', async (req, res) => {
     const { title, items } = req.body;
-    if (!title || !items) {
+    if (!title || !items)
         return res.status(400).json({ error: 'Campos obrigatórios: title, items.' });
-    }
-
-    const newSkill = { id: nextSkillId++, title, items };
-    skills.push(newSkill);
-    res.status(201).json({ message: 'Competência adicionada.', skill: newSkill });
+    try {
+        const [result] = await pool.query(
+            'INSERT INTO skills (title, items) VALUES (?, ?)', [title, items]
+        );
+        const [rows] = await pool.query('SELECT * FROM skills WHERE id = ?', [result.insertId]);
+        res.status(201).json({ message: 'Competência adicionada.', skill: rows[0] });
+    } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-/**
- * PUT /api/skills/:id
- * Atualiza uma competência técnica.
- *
- * Body (JSON):
- * {
- *   "title": "Novo nome",
- *   "items": "Nova lista de tecnologias"
- * }
- */
-app.put('/api/skills/:id', (req, res) => {
-    const skill = findSkill(req.params.id);
-    if (!skill) return res.status(404).json({ error: 'Competência não encontrada.' });
-
-    if (req.body.title !== undefined) skill.title = req.body.title;
-    if (req.body.items !== undefined) skill.items = req.body.items;
-
-    res.json({ message: 'Competência atualizada.', skill });
+app.put('/api/skills/:id', async (req, res) => {
+    const { title, items } = req.body;
+    try {
+        await pool.query(
+            'UPDATE skills SET title = COALESCE(?, title), items = COALESCE(?, items) WHERE id = ?',
+            [title ?? null, items ?? null, req.params.id]
+        );
+        const [rows] = await pool.query('SELECT * FROM skills WHERE id = ?', [req.params.id]);
+        if (!rows.length) return res.status(404).json({ error: 'Competência não encontrada.' });
+        res.json({ message: 'Competência atualizada.', skill: rows[0] });
+    } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-/**
- * DELETE /api/skills/:id
- * Remove uma competência técnica.
- */
-app.delete('/api/skills/:id', (req, res) => {
-    const index = skills.findIndex(s => s.id === Number(req.params.id));
-    if (index === -1) return res.status(404).json({ error: 'Competência não encontrada.' });
-
-    const removed = skills.splice(index, 1)[0];
-    res.json({ message: 'Competência removida.', skill: removed });
+app.delete('/api/skills/:id', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM skills WHERE id = ?', [req.params.id]);
+        if (!rows.length) return res.status(404).json({ error: 'Competência não encontrada.' });
+        await pool.query('DELETE FROM skills WHERE id = ?', [req.params.id]);
+        res.json({ message: 'Competência removida.', skill: rows[0] });
+    } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
 // ═══════════════════════════════════════════════════════════
-//  Rota raiz — resumo das rotas disponíveis
+//  PROJETOS
 // ═══════════════════════════════════════════════════════════
-app.get('/', (req, res) => {
+
+app.get('/api/projects', async (req, res) => {
+    try {
+        const { category } = req.query;
+        let query  = 'SELECT * FROM projects';
+        let params = [];
+        if (category) { query += ' WHERE category = ?'; params = [category]; }
+        query += ' ORDER BY id';
+        const [rows] = await pool.query(query, params);
+        res.json({ total: rows.length, projects: rows });
+    } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.get('/api/projects/:id', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM projects WHERE id = ?', [req.params.id]);
+        if (!rows.length) return res.status(404).json({ error: 'Projeto não encontrado.' });
+        res.json(rows[0]);
+    } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.post('/api/projects', async (req, res) => {
+    const { title, description, category, tech, demo_url, github_url } = req.body;
+    if (!title || !description || !category)
+        return res.status(400).json({ error: 'Campos obrigatórios: title, description, category.' });
+    try {
+        const [result] = await pool.query(
+            'INSERT INTO projects (title, description, category, tech, demo_url, github_url) VALUES (?,?,?,?,?,?)',
+            [title, description, category, tech || null, demo_url || null, github_url || null]
+        );
+        const [rows] = await pool.query('SELECT * FROM projects WHERE id = ?', [result.insertId]);
+        res.status(201).json({ message: 'Projeto criado.', project: rows[0] });
+    } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.put('/api/projects/:id', async (req, res) => {
+    const { title, description, category, tech, demo_url, github_url } = req.body;
+    try {
+        await pool.query(
+            `UPDATE projects SET
+               title       = COALESCE(?, title),
+               description = COALESCE(?, description),
+               category    = COALESCE(?, category),
+               tech        = COALESCE(?, tech),
+               demo_url    = COALESCE(?, demo_url),
+               github_url  = COALESCE(?, github_url)
+             WHERE id = ?`,
+            [title, description, category, tech, demo_url, github_url, req.params.id]
+        );
+        const [rows] = await pool.query('SELECT * FROM projects WHERE id = ?', [req.params.id]);
+        if (!rows.length) return res.status(404).json({ error: 'Projeto não encontrado.' });
+        res.json({ message: 'Projeto atualizado.', project: rows[0] });
+    } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+app.delete('/api/projects/:id', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT * FROM projects WHERE id = ?', [req.params.id]);
+        if (!rows.length) return res.status(404).json({ error: 'Projeto não encontrado.' });
+        await pool.query('DELETE FROM projects WHERE id = ?', [req.params.id]);
+        res.json({ message: 'Projeto removido.', project: rows[0] });
+    } catch (err) { res.status(500).json({ error: err.message }); }
+});
+
+// ─── índice de rotas ──────────────────────────────────────
+app.get('/api', (req, res) => {
     res.json({
         message: 'API REST — Portfólio Rodolfo F Venâncio',
         routes: {
-            profile:  { 'GET /api/profile': 'Dados do desenvolvedor' },
-            projects: {
-                'GET    /api/projects':      'Lista todos os projetos',
-                'GET    /api/projects/:id':  'Busca projeto por id',
-                'POST   /api/projects':      'Cria novo projeto',
-                'PUT    /api/projects/:id':  'Atualiza projeto',
-                'DELETE /api/projects/:id':  'Remove projeto'
-            },
-            skills: {
-                'GET    /api/skills':        'Lista competências técnicas',
-                'POST   /api/skills':        'Adiciona competência',
-                'PUT    /api/skills/:id':    'Atualiza competência',
-                'DELETE /api/skills/:id':    'Remove competência'
-            }
+            profile:  { 'GET /api/profile': 'Dados do desenvolvedor', 'PUT /api/profile': 'Atualiza perfil' },
+            skills:   { 'GET /api/skills': 'Lista', 'POST /api/skills': 'Adiciona', 'PUT /api/skills/:id': 'Atualiza', 'DELETE /api/skills/:id': 'Remove' },
+            projects: { 'GET /api/projects': 'Lista', 'POST /api/projects': 'Cria', 'PUT /api/projects/:id': 'Atualiza', 'DELETE /api/projects/:id': 'Remove' }
         }
     });
 });
 
-// ═══════════════════════════════════════════════════════════
-//  Inicia o servidor
-// ═══════════════════════════════════════════════════════════
 app.listen(PORT, () => {
-    console.log(`\n✅  Servidor rodando em http://localhost:${PORT}`);
-    console.log(`📋  Rotas disponíveis em http://localhost:${PORT}/\n`);
+    console.log(`\n🚀  Servidor rodando em http://localhost:${PORT}`);
+    console.log(`📋  Rotas em http://localhost:${PORT}/api\n`);
 });

@@ -6,6 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const langToggle = document.getElementById("lang-toggle");
 
     // ───────────────────────────────────────────────
+    //  URL base da API  (ajuste se o servidor mudar de porta)
+    // ───────────────────────────────────────────────
+    const API = 'http://localhost:3000/api';
+
+    // ───────────────────────────────────────────────
     //  Traduções
     // ───────────────────────────────────────────────
     const translations = {
@@ -33,7 +38,6 @@ document.addEventListener('DOMContentLoaded', () => {
             social_whatsapp:          "💬 WhatsApp",
             section_about:            "Sobre",
             about_text:               "Sou um desenvolvedor focado em entregar soluções práticas, eficientes e de alto desempenho. Domino tecnologias modernas e valorizo boas práticas, arquitetura limpa e experiência do usuário. Estou cursando Desenvolvimento de Sistemas na FATEC de São José dos Campos, onde aprimoro continuamente minhas habilidades técnicas e interpessoais.",
-            // Formação
             section_formacao:         "Formação Acadêmica",
             formacao_curso_title:     "Desenvolvimento de Sistemas",
             formacao_tipo:            "Curso Técnico",
@@ -43,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
             formacao_ensino_tipo:     "Concluído",
             formacao_ensino_inst:     "🏫 Brasil",
             formacao_ensino_periodo:  "📅 Concluído em 2024",
-            // Cursos
             section_cursos:           "Cursos Complementares e Certificações",
             cursos_subtitle:          "Formações adicionais relevantes para a área.",
             curso_scrum_title:        "SCRUM — Metodologia Ágil",
@@ -52,7 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
             curso_ingles_inst:        "🌎 Formação independente / autodidata",
             curso_alemao_title:       "Alemão Básico — A1",
             curso_alemao_inst:        "🌎 Formação independente / autodidata",
-            // Competências
             section_skills:           "Competências",
             skills_tech_title:        "🛠️ Técnicas",
             skills_soft_title:        "🤝 Interpessoais (Soft Skills)",
@@ -68,24 +70,20 @@ document.addEventListener('DOMContentLoaded', () => {
             soft_aprendizado_desc:    "Curiosidade e proatividade para aprender novas tecnologias.",
             soft_gestao_tempo:        "Gestão do Tempo",
             soft_gestao_tempo_desc:   "Equilíbrio entre qualidade e prazo em ambientes dinâmicos.",
-            // Projetos
             section_projects:         "Projetos em destaque",
             filter_all:               "Todos",
-            // Links
             section_links:            "Links Profissionais",
             links_subtitle:           "Encontre-me nas plataformas abaixo.",
             link_github_desc:         "Repositórios e projetos open source.",
             link_linkedin_desc:       "Perfil profissional e experiências.",
             link_email_desc:          "Entre em contato diretamente.",
             link_whatsapp_desc:       "Envie uma mensagem pelo WhatsApp.",
-            // Docs
             section_docs:             "Currículo e Documentos",
             docs_subtitle:            "Acesse meus documentos profissionais.",
             doc_cv_title:             "Currículo (PDF)",
             doc_cv_desc:              "Experiência e formação completa.",
             doc_cert_title:           "Certificado SCRUM",
             doc_cert_desc:            "Certificação pela Escola de Inovadores INOVA CPS. (40h)",
-            // Projects page
             proj_title_page:          "Projetos — Rodolfo",
             proj_title:               "Projetos detalhados",
             proj_banana_h3:           "Site da Banana — Demo hospedada no Vercel",
@@ -120,7 +118,6 @@ document.addEventListener('DOMContentLoaded', () => {
             social_whatsapp:          "💬 WhatsApp",
             section_about:            "About",
             about_text:               "I'm a developer focused on delivering practical, efficient, high-performance solutions. I master modern technologies and value clean code, good practices, and great user experience. I'm currently studying Systems Development at FATEC São José dos Campos.",
-            // Education
             section_formacao:         "Academic Background",
             formacao_curso_title:     "Systems Development",
             formacao_tipo:            "Technical Course",
@@ -130,7 +127,6 @@ document.addEventListener('DOMContentLoaded', () => {
             formacao_ensino_tipo:     "Completed",
             formacao_ensino_inst:     "🏫 Brazil",
             formacao_ensino_periodo:  "📅 Completed in 2024",
-            // Courses
             section_cursos:           "Complementary Courses & Certifications",
             cursos_subtitle:          "Additional training relevant to the field.",
             curso_scrum_title:        "SCRUM — Agile Methodology",
@@ -139,7 +135,6 @@ document.addEventListener('DOMContentLoaded', () => {
             curso_ingles_inst:        "🌎 Self-taught / independent",
             curso_alemao_title:       "Basic German — A1",
             curso_alemao_inst:        "🌎 Self-taught / independent",
-            // Skills
             section_skills:           "Skills",
             skills_tech_title:        "🛠️ Technical",
             skills_soft_title:        "🤝 Interpersonal (Soft Skills)",
@@ -155,24 +150,20 @@ document.addEventListener('DOMContentLoaded', () => {
             soft_aprendizado_desc:    "Curiosity and proactivity to learn new technologies.",
             soft_gestao_tempo:        "Time Management",
             soft_gestao_tempo_desc:   "Balancing quality and deadlines in dynamic environments.",
-            // Projects
             section_projects:         "Featured Projects",
             filter_all:               "All",
-            // Links
             section_links:            "Professional Links",
             links_subtitle:           "Find me on the platforms below.",
             link_github_desc:         "Repositories and open source projects.",
             link_linkedin_desc:       "Professional profile and experience.",
             link_email_desc:          "Get in touch directly.",
             link_whatsapp_desc:       "Send me a message on WhatsApp.",
-            // Docs
             section_docs:             "Resume & Certificates",
             docs_subtitle:            "Access my professional documents.",
             doc_cv_title:             "Resume (PDF)",
             doc_cv_desc:              "Full experience and education.",
             doc_cert_title:           "SCRUM Certificate",
             doc_cert_desc:            "Certification by Escola de Inovadores INOVA CPS. (40h)",
-            // Projects page
             proj_title_page:          "Projects — Rodolfo",
             proj_title:               "Detailed Projects",
             proj_banana_h3:           "Banana Website — Hosted Demo on Vercel",
@@ -189,7 +180,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.documentElement.setAttribute("data-lang", lang);
         document.body.setAttribute("data-lang", lang);
         localStorage.setItem("preferredLang", lang);
-
         document.querySelectorAll("[data-translate-key]").forEach(el => {
             const key = el.getAttribute("data-translate-key");
             if (translations[lang] && translations[lang][key]) {
@@ -214,7 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Botão lang na página de projetos (id diferente)
     const langToggle2 = document.getElementById("lang-toggle-2");
     if (langToggle2) {
         langToggle2.addEventListener("click", () => {
@@ -223,29 +212,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // ───────────────────────────────────────────────
-    //  Competências técnicas (editáveis via localStorage)
-    // ───────────────────────────────────────────────
-    let skills = JSON.parse(localStorage.getItem("skills")) || [
-        { title: "Frontend",                 items: "HTML5, CSS3, JavaScript (ES6+), React, TypeScript" },
-        { title: "Backend",                  items: "Node.js, Python (Flask/Django), REST APIs" },
-        { title: "Banco de Dados",           items: "PostgreSQL, MySQL, MongoDB" },
-        { title: "Outros",                   items: "Git, Docker, AWS, CI/CD" },
-        { title: "Competências linguísticas",items: "Inglês avançado C1, Alemão Básico A1" }
-    ];
+    // ═══════════════════════════════════════════════════════════
+    //  COMPETÊNCIAS TÉCNICAS — conectadas ao banco via API
+    // ═══════════════════════════════════════════════════════════
 
-    function saveSkills() {
-        localStorage.setItem("skills", JSON.stringify(skills));
+    /**
+     * Busca todas as competências do banco e renderiza na tela.
+     * Substituiu a lógica de localStorage.
+     */
+    async function fetchAndRenderSkills() {
+        if (!skillsContainer) return;
+        try {
+            const res  = await fetch(`${API}/skills`);
+            const data = await res.json();
+            renderSkills(data.skills);
+        } catch (err) {
+            skillsContainer.innerHTML = '<p style="color:red">Erro ao carregar competências. Verifique se o servidor está rodando.</p>';
+            console.error('Erro ao buscar skills:', err);
+        }
     }
 
-    function renderSkills() {
+    /**
+     * Renderiza os cards de competências.
+     * Clique com botão direito → pergunta se quer apagar → DELETE /api/skills/:id
+     */
+    function renderSkills(skills) {
         if (!skillsContainer) return;
         skillsContainer.innerHTML = "";
 
-        skills.forEach((skill, index) => {
+        skills.forEach(skill => {
             const card = document.createElement("div");
             card.className = "skill";
-            card.dataset.index = index;
 
             const title = document.createElement("h4");
             title.textContent = skill.title;
@@ -253,38 +250,74 @@ document.addEventListener('DOMContentLoaded', () => {
             const text = document.createElement("p");
             text.textContent = skill.items;
 
-            card.appendChild(title);
-            card.appendChild(text);
+            // Botão de remover no canto do card
+            const removeBtn = document.createElement("button");
+            removeBtn.textContent = "✕";
+            removeBtn.title = "Remover competência";
+            removeBtn.style.cssText = `
+                position: absolute; top: 10px; right: 10px;
+                background: transparent; border: none;
+                color: var(--muted); font-size: 1rem;
+                cursor: pointer; line-height: 1;
+                opacity: 0; transition: opacity 0.2s;
+            `;
 
-            card.addEventListener("contextmenu", (e) => {
-                e.preventDefault();
-                if (confirm(`Deseja realmente remover a competência "${skill.title}"?`)) {
-                    skills.splice(index, 1);
-                    saveSkills();
-                    renderSkills();
+            card.addEventListener("mouseenter", () => removeBtn.style.opacity = "1");
+            card.addEventListener("mouseleave", () => removeBtn.style.opacity = "0");
+
+            removeBtn.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                if (!confirm(`Remover a competência "${skill.title}"?`)) return;
+                try {
+                    const r = await fetch(`${API}/skills/${skill.id}`, { method: 'DELETE' });
+                    if (!r.ok) throw new Error((await r.json()).error);
+                    fetchAndRenderSkills();   // recarrega do banco após deletar
+                } catch (err) {
+                    alert('Erro ao remover: ' + err.message);
                 }
             });
 
+            // Ainda suporta clique direito como alternativa
+            card.addEventListener("contextmenu", (e) => {
+                e.preventDefault();
+                removeBtn.click();
+            });
+
+            card.appendChild(title);
+            card.appendChild(text);
+            card.appendChild(removeBtn);
             skillsContainer.appendChild(card);
         });
     }
 
+    /**
+     * Botão "+ Adicionar Competência"
+     * Abre um prompt simples → POST /api/skills
+     */
     if (addBtn) {
-        addBtn.onclick = () => {
-            const title = prompt("Nome da competência");
+        addBtn.onclick = async () => {
+            const title = prompt("Nome da competência (ex: DevOps)");
             if (!title) return;
-            const items = prompt("Tecnologias / descrição");
+            const items = prompt("Tecnologias / descrição (ex: Docker, Kubernetes, CI/CD)");
             if (!items) return;
-            skills.push({ title, items });
-            saveSkills();
-            renderSkills();
+
+            try {
+                const res = await fetch(`${API}/skills`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, items })
+                });
+                if (!res.ok) throw new Error((await res.json()).error);
+                fetchAndRenderSkills();   // recarrega do banco após inserir
+            } catch (err) {
+                alert('Erro ao adicionar: ' + err.message);
+            }
         };
     }
 
-    // ───────────────────────────────────────────────
-    //  Projetos
-    //  ADICIONADO: campo "description" em cada projeto
-    // ───────────────────────────────────────────────
+    // ═══════════════════════════════════════════════════════════
+    //  PROJETOS (dados hardcoded — podem ser migrados igual às skills)
+    // ═══════════════════════════════════════════════════════════
     const projectsData = [
         {
             title: "Banana Website",
@@ -322,24 +355,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const img = document.createElement("img");
             img.src = project.image;
             img.alt = project.title;
-            img.style.width = "100%";
-            img.style.height = "200px";
-            img.style.objectFit = "cover";
+            img.style.cssText = "width:100%;height:200px;object-fit:cover;";
 
             const title = document.createElement("h3");
             title.textContent = project.title;
 
-            // ── NOVO: descrição do projeto ──
             const description = document.createElement("p");
             description.className = "muted";
-            description.style.fontSize = "0.9rem";
-            description.style.margin = "0 0 8px";
+            description.style.cssText = "font-size:0.9rem;margin:0 0 8px;";
             description.textContent = project.description;
 
             const tech = document.createElement("p");
             tech.className = "muted";
-            tech.style.fontWeight = "600";
-            tech.style.fontSize = "0.85rem";
+            tech.style.cssText = "font-weight:600;font-size:0.85rem;";
             tech.textContent = "🛠️ " + project.tech;
 
             const actions = document.createElement("div");
@@ -357,10 +385,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             article.appendChild(img);
             article.appendChild(title);
-            article.appendChild(description);   // descrição antes das techs
+            article.appendChild(description);
             article.appendChild(tech);
             article.appendChild(actions);
-
             container.appendChild(article);
         });
     }
@@ -409,9 +436,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ───────────────────────────────────────────────
-    //  Inicializa conteúdo dinâmico
+    //  Inicializa — skills vêm do banco, projetos do array local
     // ───────────────────────────────────────────────
-    renderSkills();
+    fetchAndRenderSkills();
     renderProjects("all");
 
 });
