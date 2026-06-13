@@ -336,7 +336,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 { text: "Ver no GitHub", href: "https://github.com/Clown0o0/AV3", className: "btn small" }
             ]
         }
-
     ];
 
     function renderProjects(filter = "all") {
@@ -434,7 +433,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ───────────────────────────────────────────────
-    //  Inicializa — skills vêm do banco, projetos do array local
+    //  Inicializa
     // ───────────────────────────────────────────────
     fetchAndRenderSkills();
     renderProjects("all");
