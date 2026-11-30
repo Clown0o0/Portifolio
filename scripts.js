@@ -77,6 +77,10 @@ document.addEventListener('DOMContentLoaded', () => {
             section_links:            "Contato e Currículo",
             links_subtitle:           "Onde me encontrar e meu currículo completo.",
             link_github_desc:         "Repositórios e projetos open source.",
+            link_github_cta:          "Acessar GitHub",
+            link_linkedin_cta:        "Acessar LinkedIn",
+            link_email_title:         "E-mail",
+            link_email_cta:           "Enviar E-mail",
             link_linkedin_desc:       "Perfil profissional e experiências.",
             link_email_desc:          "Entre em contato diretamente.",
             link_whatsapp_desc:       "Envie uma mensagem pelo WhatsApp.",
@@ -110,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
             hero_greeting:            "Hi — I'm",
             hero_lead:                "Full-Stack Developer",
             hero_lead_2:              "Java · Spring Boot · Node.js · React",
-            hero_lead_3:              "Student at FATEC São José dos Campos, with experience in agile projects with real partners.",
+            hero_lead_3:              "Student at FATEC São José dos Campos, experienced in agile projects with industry partners.",
             hero_cta:                 "View Projects",
             hero_cv:                  "Download Resume",
             profile_role:             "Software Developer",
@@ -121,11 +125,11 @@ document.addEventListener('DOMContentLoaded', () => {
             social_linkedin:          "LinkedIn",
             social_whatsapp:          "💬 WhatsApp",
             section_about:            "About",
-            about_text:               "I'm a developer focused on delivering practical, efficient, high-performance solutions. I master modern technologies and value clean code, good practices, and great user experience. I'm currently studying Systems Development at FATEC São José dos Campos.",
-            section_formacao:         "Academic Background",
+            about_text:               "I'm a developer focused on delivering practical, efficient solutions. I work with modern technologies and value good practices, clean architecture and user experience. I'm currently pursuing a technologist degree in Systems Development at FATEC São José dos Campos, where I keep improving my technical and interpersonal skills.",
+            section_formacao:         "Education",
             formacao_curso_title:     "Systems Development",
             formacao_tipo:            "Technologist Degree",
-            formacao_inst:            "FATEC — Faculty of Technology of São José dos Campos",
+            formacao_inst:            "FATEC São José dos Campos (Faculdade de Tecnologia)",
             formacao_periodo:         "2025 – ongoing",
             formacao_ensino_title:    "High School with Integrated IT Technical Course",
             formacao_ensino_tipo:     "Completed",
@@ -141,8 +145,8 @@ document.addEventListener('DOMContentLoaded', () => {
             curso_alemao_title:       "German",
             curso_alemao_inst:        "Course started, not completed.",
             section_skills:           "Skills",
-            skills_tech_title:        "Technical",
-            skills_soft_title:        "Interpersonal",
+            skills_tech_title:        "Technical Skills",
+            skills_soft_title:        "Soft Skills",
             soft_trabalho_equipe:     "Teamwork and Scrum",
             soft_trabalho_equipe_desc:"Served as Scrum Master and Product Owner in academic projects, running ceremonies, backlog, sprints and the team's commit conventions.",
             soft_comunicacao:         "Communication",
@@ -160,6 +164,10 @@ document.addEventListener('DOMContentLoaded', () => {
             section_links:            "Contact & Resume",
             links_subtitle:           "Where to find me, plus my full resume.",
             link_github_desc:         "Repositories and open source projects.",
+            link_github_cta:          "Visit GitHub",
+            link_linkedin_cta:        "Visit LinkedIn",
+            link_email_title:         "Email",
+            link_email_cta:           "Send Email",
             link_linkedin_desc:       "Professional profile and experience.",
             link_email_desc:          "Get in touch directly.",
             link_whatsapp_desc:       "Send me a message on WhatsApp.",
@@ -182,10 +190,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const tr = v => (v && typeof v === "object") ? (v[document.body.getAttribute("data-lang") || "pt"] || v.pt) : v;
+
     function setLanguage(lang) {
         document.documentElement.setAttribute("data-lang", lang);
         document.body.setAttribute("data-lang", lang);
         localStorage.setItem("preferredLang", lang);
+        document.documentElement.setAttribute("lang", lang === "en" ? "en" : "pt-BR");
         document.querySelectorAll("[data-translate-key]").forEach(el => {
             const key = el.getAttribute("data-translate-key");
             if (translations[lang] && translations[lang][key]) {
@@ -198,6 +209,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         });
+        document.dispatchEvent(new Event("langchange"));
     }
 
     const savedLang = localStorage.getItem("preferredLang") || "pt";
@@ -223,14 +235,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // ═══════════════════════════════════════════════════════════
 
     let skillsData = [
-        { id: 1, title: "Back-end",                  items: "Java · Spring Boot · Maven · JDBC · Node.js · Express · Fastify · TypeScript · Python · Flask · REST APIs" },
-        { id: 2, title: "Front-end",                 items: "HTML · CSS · JavaScript · TypeScript · React · Next.js · SvelteKit" },
-        { id: 3, title: "Bancos de Dados",           items: "PostgreSQL · MySQL · SQLite · Supabase · SQL · Modelagem relacional e não relacional · TypeORM · Prisma" },
-        { id: 4, title: "Arquitetura e Qualidade",   items: "Microsserviços · Padrões de projeto (Strategy, Template Method, Observer, Visitor) · Testes unitários e de integração · Clean Code" },
-        { id: 5, title: "Ferramentas e DevOps",      items: "Git · GitHub · Docker · Postman · Figma · Jira · Vercel · VS Code · Capacitor (apps Android)" },
-        { id: 6, title: "Segurança da Informação",   items: "Tríade CIA · LGPD · Defesa contra malware · Em aprofundamento" },
-        { id: 7, title: "Metodologias",              items: "Scrum · Agile · Scrum Master e Product Owner em projetos acadêmicos" },
-        { id: 8, title: "Idiomas",                   items: "Português (nativo) · Inglês avançado (C1) · Alemão (curso iniciado)" }
+        { id: 1, title: { pt: "Back-end", en: "Back-end" }, items: { pt: "Java · Spring Boot · Maven · JDBC · Node.js · Express · Fastify · TypeScript · Python · Flask · REST APIs", en: "Java · Spring Boot · Maven · JDBC · Node.js · Express · Fastify · TypeScript · Python · Flask · REST APIs" } },
+        { id: 2, title: { pt: "Front-end", en: "Front-end" }, items: { pt: "HTML · CSS · JavaScript · TypeScript · React · Next.js · SvelteKit", en: "HTML · CSS · JavaScript · TypeScript · React · Next.js · SvelteKit" } },
+        { id: 3, title: { pt: "Bancos de Dados", en: "Databases" }, items: { pt: "PostgreSQL · MySQL · SQLite · Supabase · SQL · Modelagem relacional e não relacional · TypeORM · Prisma", en: "PostgreSQL · MySQL · SQLite · Supabase · SQL · Relational and non-relational modeling · TypeORM · Prisma" } },
+        { id: 4, title: { pt: "Arquitetura e Qualidade", en: "Architecture & Quality" }, items: { pt: "Microsserviços · Padrões de projeto (Strategy, Template Method, Observer, Visitor) · Testes unitários e de integração · Clean Code", en: "Microservices · Design patterns (Strategy, Template Method, Observer, Visitor) · Unit and integration testing · Clean Code" } },
+        { id: 5, title: { pt: "Ferramentas e DevOps", en: "Tools & DevOps" }, items: { pt: "Git · GitHub · Docker · Postman · Figma · Jira · Vercel · VS Code · Capacitor (apps Android)", en: "Git · GitHub · Docker · Postman · Figma · Jira · Vercel · VS Code · Capacitor (Android apps)" } },
+        { id: 6, title: { pt: "Segurança da Informação", en: "Information Security" }, items: { pt: "Tríade CIA · LGPD · Defesa contra malware · Em aprofundamento", en: "CIA triad · LGPD (Brazilian data protection law) · Malware defense · Ongoing study" } },
+        { id: 7, title: { pt: "Metodologias", en: "Methodologies" }, items: { pt: "Scrum · Agile · Scrum Master e Product Owner em projetos acadêmicos", en: "Scrum · Agile · Scrum Master and Product Owner in academic projects" } },
+        { id: 8, title: { pt: "Idiomas", en: "Languages" }, items: { pt: "Português (nativo) · Inglês avançado (C1) · Alemão (curso iniciado)", en: "Portuguese (native) · Advanced English (C1) · German (course started)" } }
     ];
     let nextSkillId = 9;
 
@@ -247,11 +259,11 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = "skill";
 
             const title = document.createElement("h4");
-            title.textContent = skill.title;
+            title.textContent = tr(skill.title);
 
             const text = document.createElement("div");
             text.className = "chip-row";
-            skill.items.split(" · ").forEach(item => {
+            tr(skill.items).split(" · ").forEach(item => {
                 const chip = document.createElement("span");
                 chip.className = "chip";
                 chip.textContent = item;
@@ -283,58 +295,60 @@ document.addEventListener('DOMContentLoaded', () => {
     // ═══════════════════════════════════════════════════════════
     const projectsData = [
         {
-            title: "Banana Website",
-            description: "Site institucional / demonstração hospedado no Vercel. Criado para praticar HTML e CSS com deploy automatizado e integração contínua.",
+            title: { pt: "Banana Website", en: "Banana Website" },
+            description: { pt: "Site institucional / demonstração hospedado no Vercel. Criado para praticar HTML e CSS com deploy automatizado e integração contínua.", en: "Institutional/demo website hosted on Vercel, built to practice HTML and CSS with automated deployment and continuous integration." },
             category: "web",
             tech: "HTML · CSS · Vercel",
             image: "assets/site_da_banana_placeholder.png.png",
             links: [
-                { text: "Abrir Site", href: "https://site-da-banana-qk1g.vercel.app", className: "btn small" }
+                { text: { pt: "Abrir Site", en: "Open Site" }, href: "https://site-da-banana-qk1g.vercel.app", className: "btn small" }
             ]
         },
         {
-            title: "API de Processamento — Censo SJC",
-            description: "Pipeline ETL que coleta, processa e expõe dados do censo de São José dos Campos por meio de uma API desenvolvida em Flask. Projeto do 1º semestre da FATEC.",
+            title: { pt: "API de Processamento — Censo SJC", en: "Data Processing API — SJC Census" },
+            description: { pt: "Pipeline ETL que coleta, processa e expõe dados do censo de São José dos Campos por meio de uma API desenvolvida em Flask. Projeto do 1º semestre da FATEC.", en: "ETL pipeline that collects, processes and exposes census data for São José dos Campos through a Flask API. FATEC 1st-semester project." },
             category: "api",
             tech: "Python · Flask · ETL",
             image: "assets/sjc_ponto_turistico.png",
             links: [
-                { text: "Abrir Projeto", href: "https://github.com/FATCK06/ProjectAPI_FirstSemester", className: "btn small" }
+                { text: { pt: "Abrir Projeto", en: "Open Project" }, href: "https://github.com/FATCK06/ProjectAPI_FirstSemester", className: "btn small" }
             ]
         },
         {
-            title: "API — 2º Semestre FATEC",
-            description: "Projeto integrador do 2º semestre da FATEC, desenvolvido em equipe aplicando metodologia ágil (SCRUM). Solução completa com foco em boas práticas de desenvolvimento e entrega contínua. Atuei como SCRUM MASTER, e parte/desenvolvedor, no projeto de 'Gerenciamento de arquivos' para a empresa Akaer",
+            title: { pt: "API — 2º Semestre FATEC", en: "API — FATEC 2nd Semester" },
+            description: { pt: "Projeto integrador do 2º semestre da FATEC, desenvolvido em equipe aplicando metodologia ágil (SCRUM). Solução completa com foco em boas práticas de desenvolvimento e entrega contínua. Atuei como SCRUM MASTER, e parte/desenvolvedor, no projeto de 'Gerenciamento de arquivos' para a empresa Akaer", en: "FATEC 2nd-semester integrated project, developed as a team using agile methodology (Scrum), focused on good development practices and continuous delivery. I served as Scrum Master and developer on the 'File Management' project for Akaer." },
             category: "api",
-            tech: "GitHub · SCRUM · Trabalho em Equipe",
+            tech: { pt: "GitHub · SCRUM · Trabalho em Equipe", en: "GitHub · SCRUM · Teamwork" },
             image: "assets/API2.png",
             links: [
-                { text: "Ver no GitHub", href: "https://github.com/FATCK06/ProjectAPI_SecondSemester", className: "btn small" }
+                { text: { pt: "Ver no GitHub", en: "View on GitHub" }, href: "https://github.com/FATCK06/ProjectAPI_SecondSemester", className: "btn small" }
             ]
         },
         {
-            title: "API — 3º Semestre FATEC 'Controle Simplificado dos Motoristas Agregados'",
-            description: "Projeto integrador da equipe RubyFox com o parceiro acadêmico Newelog: sistema para acompanhar viagens, disponibilidade e rentabilidade de motoristas agregados. Back-end em serviços Spring Boot com API Gateway e front em React + TypeScript, em Scrum com 3 sprints (set–nov/2026). Desenvolvi o endpoint de importação de planilhas de manifestos e os indicadores de meses anteriores para a comparação mensal do motorista.",
+            title: { pt: "API — 3º Semestre FATEC 'Controle Simplificado dos Motoristas Agregados'", en: "API — FATEC 3rd Semester: Owner-Operator Driver Management" },
+            description: { pt: "Projeto integrador da equipe RubyFox com o parceiro acadêmico Newelog: sistema para acompanhar viagens, disponibilidade e rentabilidade de motoristas agregados. Back-end em serviços Spring Boot com API Gateway e front em React + TypeScript, em Scrum com 3 sprints (set–nov/2026). Desenvolvi o endpoint de importação de planilhas de manifestos e os indicadores de meses anteriores para a comparação mensal do motorista.", en: "Integrated project by team RubyFox with academic partner Newelog: a system to track trips, availability and profitability of owner-operator drivers. Back-end built as Spring Boot services behind an API Gateway, with a React + TypeScript front-end, developed in Scrum over 3 sprints (Sep–Nov 2026). I built the endpoint for importing manifest spreadsheets and the previous-month indicators used in each driver's monthly comparison." },
             category: "api",
             tech: "Java · Spring Boot · Maven · PostgreSQL · Supabase · React · TypeScript · Git/GitHub · Figma · Jira",
             image: "assets/thirdsemester-home.png",
             alt: "Tela de login do sistema Controle Simplificado dos Motoristas Agregados, com ilustração de caminhão Newe",
             links: [
-                { text: "Ver no GitHub", href: "https://github.com/FATCK06/ProjectAPI_ThirdSemester", className: "btn small" }
+                { text: { pt: "Ver no GitHub", en: "View on GitHub" }, href: "https://github.com/FATCK06/ProjectAPI_ThirdSemester", className: "btn small" }
             ]
         },
         {
-            title: "AV3 — 2º Semestre FATEC 'Projeto Aerocode'",
-            description: "Sistema AeroCode para gestão de aeronaves, peças, etapas de produção, testes e funcionários, com geração de relatórios. Front-end em Next.js/React consumindo uma API REST em Express + TypeScript com Prisma e MySQL. Projeto da disciplina de Técnicas de Programação.",
+            title: { pt: "AV3 — 2º Semestre FATEC 'Projeto Aerocode'", en: "AV3 — FATEC 2nd Semester: Aerocode Project" },
+            description: { pt: "Sistema AeroCode para gestão de aeronaves, peças, etapas de produção, testes e funcionários, com geração de relatórios. Front-end em Next.js/React consumindo uma API REST em Express + TypeScript com Prisma e MySQL. Projeto da disciplina de Técnicas de Programação.", en: "AeroCode system for managing aircraft, parts, production stages, tests and employees, with report generation. Next.js/React front-end consuming a REST API built with Express + TypeScript, Prisma and MySQL. Developed for the Programming Techniques course." },
             category: "web",
             tech: "Next.js · React · JavaScript · Node.js · Express · TypeScript · Prisma · MySQL",
             image: "assets/av3-home.png",
             alt: "Tela inicial de login do sistema AeroCode, com logotipo de avião",
             links: [
-                { text: "Ver no GitHub", href: "https://github.com/Clown0o0/AV3", className: "btn small" }
+                { text: { pt: "Ver no GitHub", en: "View on GitHub" }, href: "https://github.com/Clown0o0/AV3", className: "btn small" }
             ]
         }
     ];
+
+    let currentFilter = "all";
 
     function renderProjects(filter = "all") {
         const container = document.getElementById("projects-container");
@@ -349,19 +363,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const img = document.createElement("img");
             img.src = project.image;
-            img.alt = project.alt || project.title;
+            img.alt = project.alt || tr(project.title);
             img.loading = "lazy";
 
             const title = document.createElement("h3");
-            title.textContent = project.title;
+            title.textContent = tr(project.title);
 
             const description = document.createElement("p");
             description.className = "project-desc";
-            description.textContent = project.description;
+            description.textContent = tr(project.description);
 
             const tech = document.createElement("div");
             tech.className = "chip-row";
-            project.tech.split(" · ").forEach(item => {
+            tr(project.tech).split(" · ").forEach(item => {
                 const chip = document.createElement("span");
                 chip.className = "chip";
                 chip.textContent = item;
@@ -377,7 +391,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 a.href = link.href;
                 a.target = "_blank";
                 a.rel = "noopener";
-                a.textContent = link.text;
+                a.textContent = tr(link.text);
                 actions.appendChild(a);
             });
 
@@ -394,7 +408,8 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            renderProjects(btn.getAttribute('data-filter'));
+            currentFilter = btn.getAttribute('data-filter');
+            renderProjects(currentFilter);
         });
     });
 
@@ -437,6 +452,10 @@ document.addEventListener('DOMContentLoaded', () => {
     //  Inicializa
     // ───────────────────────────────────────────────
     fetchAndRenderSkills();
-    renderProjects("all");
+    renderProjects(currentFilter);
+    document.addEventListener("langchange", () => {
+        fetchAndRenderSkills();
+        renderProjects(currentFilter);
+    });
 
 });
