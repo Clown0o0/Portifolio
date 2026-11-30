@@ -17,63 +17,65 @@ document.addEventListener('DOMContentLoaded', () => {
         pt: {
             title_main:               "Rodolfo — Portfólio",
             meta_description:         "Portfólio profissional de desenvolvedor — projetos, competências e contato.",
-            nav_menu:                 "Menu",
+            nav_menu:                 "Rodolfo F. Venâncio",
             nav_sobre:                "Sobre",
             nav_formacao:             "Formação",
             nav_cursos:               "Cursos",
             nav_competencias:         "Competências",
             nav_projetos:             "Projetos",
-            nav_docs:                 "Docs",
+            nav_docs:                 "Contato",
             hero_greeting:            "Olá — eu sou",
-            hero_lead:                "Desenvolvedor de software",
-            hero_lead_2:              "Frontend & Backend",
-            hero_lead_3:              "Aplicações web modernas e escaláveis.",
+            hero_lead:                "Desenvolvedor Full-Stack",
+            hero_lead_2:              "Java · Spring Boot · Node.js · React",
+            hero_lead_3:              "Estudante na FATEC São José dos Campos, com experiência em projetos ágeis com parceiros reais.",
             hero_cta:                 "Ver Projetos",
+            hero_cv:                  "Baixar Currículo",
             profile_role:             "Desenvolvedor de Software",
-            profile_location:         "📍 Brasil, São José dos Campos",
+            profile_location:         "São José dos Campos, SP — Brasil",
             profile_whatsapp:         "📱 WhatsApp disponível",
-            social_email:             "✉️ E-mail",
-            social_github:            "💻 GitHub",
-            social_linkedin:          "🔗 LinkedIn",
+            social_email:             "E-mail",
+            social_github:            "GitHub",
+            social_linkedin:          "LinkedIn",
             social_whatsapp:          "💬 WhatsApp",
             section_about:            "Sobre",
             about_text:               "Sou um desenvolvedor focado em entregar soluções práticas, eficientes e de alto desempenho. Domino tecnologias modernas e valorizo boas práticas, arquitetura limpa e experiência do usuário. Estou cursando Desenvolvimento de Sistemas na FATEC de São José dos Campos, onde aprimoro continuamente minhas habilidades técnicas e interpessoais.",
             section_formacao:         "Formação Acadêmica",
             formacao_curso_title:     "Desenvolvimento de Sistemas",
             formacao_tipo:            "Curso Técnico",
-            formacao_inst:            "🏫 FATEC — Faculdade de Tecnologia de São José dos Campos",
-            formacao_periodo:         "📅 2025 – em andamento",
+            formacao_inst:            "FATEC — Faculdade de Tecnologia de São José dos Campos",
+            formacao_periodo:         "2025 – em andamento",
             formacao_ensino_title:    "Ensino Médio",
             formacao_ensino_tipo:     "Concluído",
-            formacao_ensino_inst:     "🏫 Brasil",
-            formacao_ensino_periodo:  "📅 Concluído em 2024",
+            formacao_ensino_inst:     "Brasil",
+            formacao_ensino_periodo:  "Concluído em 2024",
             section_cursos:           "Cursos Complementares e Certificações",
             cursos_subtitle:          "Formações adicionais relevantes para a área.",
             curso_scrum_title:        "SCRUM — Metodologia Ágil",
-            curso_scrum_inst:         "🏛️ Escola de Inovadores INOVA CPS",
+            curso_scrum_inst:         "Escola de Inovadores INOVA CPS",
             curso_ingles_title:       "Inglês Avançado — C1",
-            curso_ingles_inst:        "🌎 Formação independente / autodidata",
-            curso_alemao_title:       "Alemão Básico — A1",
-            curso_alemao_inst:        "🌎 Formação independente / autodidata",
+            curso_ingles_inst:        "Certificado pelo Duolingo English Test.",
+            curso_ingles_exp:         "Vivência internacional nos Estados Unidos, com comunicação fluente com falantes nativos.",
+            curso_alemao_title:       "Alemão",
+            curso_alemao_inst:        "Curso iniciado, não concluído.",
             section_skills:           "Competências",
-            skills_tech_title:        "🛠️ Técnicas",
-            skills_soft_title:        "🤝 Interpessoais (Soft Skills)",
+            skills_tech_title:        "Técnicas",
+            skills_soft_title:        "Interpessoais",
+            soft_trabalho_equipe:     "Trabalho em Equipe e Scrum",
+            soft_trabalho_equipe_desc:"Atuei como Scrum Master e Product Owner em projetos acadêmicos, conduzindo rituais, backlog, sprints e o padrão de commits da equipe.",
             soft_comunicacao:         "Comunicação",
-            soft_comunicacao_desc:    "Clareza ao transmitir ideias técnicas e colaborar em equipe.",
-            soft_organizacao:         "Organização",
-            soft_organizacao_desc:    "Gestão de tarefas, prazos e prioridades com disciplina.",
-            soft_trabalho_equipe:     "Trabalho em Equipe",
-            soft_trabalho_equipe_desc:"Colaboração ativa em projetos ágeis e multidisciplinares.",
+            soft_comunicacao_desc:    "Português nativo e inglês C1; documento o que desenvolvo e apresento os resultados das entregas.",
+            soft_aprendizado:         "Aprendizado Autônomo",
+            soft_aprendizado_desc:    "Estudo por conta própria segurança da informação, arquitetura e apps mobile, e pratico em projetos próprios, como um site de lógica com Python e um app de estoque para a doceria da família.",
             soft_resolucao:           "Resolução de Problemas",
-            soft_resolucao_desc:      "Análise crítica e criatividade para encontrar soluções eficientes.",
-            soft_aprendizado:         "Aprendizado Contínuo",
-            soft_aprendizado_desc:    "Curiosidade e proatividade para aprender novas tecnologias.",
-            soft_gestao_tempo:        "Gestão do Tempo",
-            soft_gestao_tempo_desc:   "Equilíbrio entre qualidade e prazo em ambientes dinâmicos.",
+            soft_resolucao_desc:      "Faço diagnóstico técnico e depuração até achar a causa, e pratico algoritmos como programação dinâmica e consultas SQL.",
+            soft_organizacao:         "Organização e Responsabilidade",
+            soft_organizacao_desc:    "Concilio a faculdade pela manhã com estágio na área de tecnologia à tarde.",
+            soft_analitica:           "Visão Analítica",
+            soft_analitica_desc:      "Valido dados e cálculos por conta própria antes de tirar uma conclusão.",
             section_projects:         "Projetos em destaque",
             filter_all:               "Todos",
-            section_links:            "Links Profissionais",
-            links_subtitle:           "Encontre-me nas plataformas abaixo.",
+            section_links:            "Contato e Currículo",
+            links_subtitle:           "Onde me encontrar e meu currículo completo.",
             link_github_desc:         "Repositórios e projetos open source.",
             link_linkedin_desc:       "Perfil profissional e experiências.",
             link_email_desc:          "Entre em contato diretamente.",
@@ -82,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
             docs_subtitle:            "Acesse meus documentos profissionais.",
             doc_cv_title:             "Currículo (PDF)",
             doc_cv_desc:              "Experiência e formação completa.",
+            doc_cv_cta:               "Baixar / Visualizar",
             doc_cert_title:           "Certificado SCRUM",
             doc_cert_desc:            "Certificação pela Escola de Inovadores INOVA CPS. (40h)",
             proj_title_page:          "Projetos — Rodolfo",
@@ -97,63 +100,65 @@ document.addEventListener('DOMContentLoaded', () => {
         en: {
             title_main:               "Rodolfo — Portfolio",
             meta_description:         "Professional developer portfolio — projects, skills & contact.",
-            nav_menu:                 "Menu",
+            nav_menu:                 "Rodolfo F. Venâncio",
             nav_sobre:                "About",
             nav_formacao:             "Education",
             nav_cursos:               "Courses",
             nav_competencias:         "Skills",
             nav_projetos:             "Projects",
-            nav_docs:                 "Docs",
+            nav_docs:                 "Contact",
             hero_greeting:            "Hi — I'm",
-            hero_lead:                "Software Developer",
-            hero_lead_2:              "Frontend & Backend",
-            hero_lead_3:              "Modern and scalable web applications.",
+            hero_lead:                "Full-Stack Developer",
+            hero_lead_2:              "Java · Spring Boot · Node.js · React",
+            hero_lead_3:              "Student at FATEC São José dos Campos, with experience in agile projects with real partners.",
             hero_cta:                 "View Projects",
+            hero_cv:                  "Download Resume",
             profile_role:             "Software Developer",
-            profile_location:         "📍 Brazil, São José dos Campos",
+            profile_location:         "São José dos Campos, SP — Brazil",
             profile_whatsapp:         "📱 WhatsApp available",
-            social_email:             "✉️ Email",
-            social_github:            "💻 GitHub",
-            social_linkedin:          "🔗 LinkedIn",
+            social_email:             "Email",
+            social_github:            "GitHub",
+            social_linkedin:          "LinkedIn",
             social_whatsapp:          "💬 WhatsApp",
             section_about:            "About",
             about_text:               "I'm a developer focused on delivering practical, efficient, high-performance solutions. I master modern technologies and value clean code, good practices, and great user experience. I'm currently studying Systems Development at FATEC São José dos Campos.",
             section_formacao:         "Academic Background",
             formacao_curso_title:     "Systems Development",
             formacao_tipo:            "Technical Course",
-            formacao_inst:            "🏫 FATEC — Faculty of Technology of São José dos Campos",
-            formacao_periodo:         "📅 2025 – ongoing",
+            formacao_inst:            "FATEC — Faculty of Technology of São José dos Campos",
+            formacao_periodo:         "2025 – ongoing",
             formacao_ensino_title:    "High School",
             formacao_ensino_tipo:     "Completed",
-            formacao_ensino_inst:     "🏫 Brazil",
-            formacao_ensino_periodo:  "📅 Completed in 2024",
+            formacao_ensino_inst:     "Brazil",
+            formacao_ensino_periodo:  "Completed in 2024",
             section_cursos:           "Complementary Courses & Certifications",
             cursos_subtitle:          "Additional training relevant to the field.",
             curso_scrum_title:        "SCRUM — Agile Methodology",
-            curso_scrum_inst:         "🏛️ Escola de Inovadores INOVA CPS",
+            curso_scrum_inst:         "Escola de Inovadores INOVA CPS",
             curso_ingles_title:       "Advanced English — C1",
-            curso_ingles_inst:        "🌎 Self-taught / independent",
-            curso_alemao_title:       "Basic German — A1",
-            curso_alemao_inst:        "🌎 Self-taught / independent",
+            curso_ingles_inst:        "Certified by the Duolingo English Test.",
+            curso_ingles_exp:         "International experience in the United States, communicating fluently with native speakers.",
+            curso_alemao_title:       "German",
+            curso_alemao_inst:        "Course started, not completed.",
             section_skills:           "Skills",
-            skills_tech_title:        "🛠️ Technical",
-            skills_soft_title:        "🤝 Interpersonal (Soft Skills)",
+            skills_tech_title:        "Technical",
+            skills_soft_title:        "Interpersonal",
+            soft_trabalho_equipe:     "Teamwork and Scrum",
+            soft_trabalho_equipe_desc:"Served as Scrum Master and Product Owner in academic projects, running ceremonies, backlog, sprints and the team's commit conventions.",
             soft_comunicacao:         "Communication",
-            soft_comunicacao_desc:    "Clarity in conveying technical ideas and collaborating with teams.",
-            soft_organizacao:         "Organization",
-            soft_organizacao_desc:    "Task management, deadlines, and priorities with discipline.",
-            soft_trabalho_equipe:     "Teamwork",
-            soft_trabalho_equipe_desc:"Active collaboration in agile and multidisciplinary projects.",
+            soft_comunicacao_desc:    "Native Portuguese and C1 English; I document what I build and present delivery results.",
+            soft_aprendizado:         "Self-directed Learning",
+            soft_aprendizado_desc:    "I study information security, architecture and mobile apps on my own, and practice through personal projects such as a Python logic website and an inventory app for my family's sweets shop.",
             soft_resolucao:           "Problem Solving",
-            soft_resolucao_desc:      "Critical thinking and creativity to find efficient solutions.",
-            soft_aprendizado:         "Continuous Learning",
-            soft_aprendizado_desc:    "Curiosity and proactivity to learn new technologies.",
-            soft_gestao_tempo:        "Time Management",
-            soft_gestao_tempo_desc:   "Balancing quality and deadlines in dynamic environments.",
+            soft_resolucao_desc:      "I diagnose and debug down to the root cause, and practice algorithms such as dynamic programming and SQL queries.",
+            soft_organizacao:         "Organization and Responsibility",
+            soft_organizacao_desc:    "I balance college in the morning with a tech internship in the afternoon.",
+            soft_analitica:           "Analytical Mindset",
+            soft_analitica_desc:      "I validate data and calculations myself before drawing conclusions.",
             section_projects:         "Featured Projects",
             filter_all:               "All",
-            section_links:            "Professional Links",
-            links_subtitle:           "Find me on the platforms below.",
+            section_links:            "Contact & Resume",
+            links_subtitle:           "Where to find me, plus my full resume.",
             link_github_desc:         "Repositories and open source projects.",
             link_linkedin_desc:       "Professional profile and experience.",
             link_email_desc:          "Get in touch directly.",
@@ -162,6 +167,7 @@ document.addEventListener('DOMContentLoaded', () => {
             docs_subtitle:            "Access my professional documents.",
             doc_cv_title:             "Resume (PDF)",
             doc_cv_desc:              "Full experience and education.",
+            doc_cv_cta:               "Download / View",
             doc_cert_title:           "SCRUM Certificate",
             doc_cert_desc:            "Certification by Escola de Inovadores INOVA CPS. (40h)",
             proj_title_page:          "Projects — Rodolfo",
@@ -217,14 +223,16 @@ document.addEventListener('DOMContentLoaded', () => {
     // ═══════════════════════════════════════════════════════════
 
     let skillsData = [
-        { id: 1, title: "Frontend",        items: "HTML · CSS · JavaScript · React" },
-        { id: 2, title: "Backend",         items: "Node.js · Express · Python · Flask" },
-        { id: 3, title: "Banco de Dados",  items: "MySQL · SQL" },
-        { id: 4, title: "Ferramentas",     items: "Git · GitHub · VS Code · Vercel" },
-        { id: 5, title: "Metodologias",    items: "SCRUM · Agile · Clean Code" },
-        { id: 6, title: "Idiomas",         items: "Português (nativo) · Inglês C1 · Alemão A1" }
+        { id: 1, title: "Back-end",                  items: "Java · Spring Boot · Maven · JDBC · Node.js · Express · Fastify · TypeScript · Python · Flask · REST APIs" },
+        { id: 2, title: "Front-end",                 items: "HTML · CSS · JavaScript · TypeScript · React · Next.js · SvelteKit" },
+        { id: 3, title: "Bancos de Dados",           items: "PostgreSQL · MySQL · SQLite · Supabase · SQL · Modelagem relacional e não relacional · TypeORM · Prisma" },
+        { id: 4, title: "Arquitetura e Qualidade",   items: "Microsserviços · Padrões de projeto (Strategy, Template Method, Observer, Visitor) · Testes unitários e de integração · Clean Code" },
+        { id: 5, title: "Ferramentas e DevOps",      items: "Git · GitHub · Docker · Postman · Figma · Jira · Vercel · VS Code · Capacitor (apps Android)" },
+        { id: 6, title: "Segurança da Informação",   items: "Tríade CIA · LGPD · Defesa contra malware · Em aprofundamento" },
+        { id: 7, title: "Metodologias",              items: "Scrum · Agile · Scrum Master e Product Owner em projetos acadêmicos" },
+        { id: 8, title: "Idiomas",                   items: "Português (nativo) · Inglês avançado (C1) · Alemão (curso iniciado)" }
     ];
-    let nextSkillId = 7;
+    let nextSkillId = 9;
 
     function fetchAndRenderSkills() {
         renderSkills(skillsData);
@@ -241,39 +249,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const title = document.createElement("h4");
             title.textContent = skill.title;
 
-            const text = document.createElement("p");
-            text.textContent = skill.items;
-
-            // Botão de remover no canto do card
-            const removeBtn = document.createElement("button");
-            removeBtn.textContent = "✕";
-            removeBtn.title = "Remover competência";
-            removeBtn.style.cssText = `
-                position: absolute; top: 10px; right: 10px;
-                background: transparent; border: none;
-                color: var(--muted); font-size: 1rem;
-                cursor: pointer; line-height: 1;
-                opacity: 0; transition: opacity 0.2s;
-            `;
-
-            card.addEventListener("mouseenter", () => removeBtn.style.opacity = "1");
-            card.addEventListener("mouseleave", () => removeBtn.style.opacity = "0");
-
-            removeBtn.addEventListener("click", (e) => {
-                e.stopPropagation();
-                if (!confirm(`Remover a competência "${skill.title}"?`)) return;
-                skillsData = skillsData.filter(s => s.id !== skill.id);
-                fetchAndRenderSkills();
-            });
-
-            card.addEventListener("contextmenu", (e) => {
-                e.preventDefault();
-                removeBtn.click();
+            const text = document.createElement("div");
+            text.className = "chip-row";
+            skill.items.split(" · ").forEach(item => {
+                const chip = document.createElement("span");
+                chip.className = "chip";
+                chip.textContent = item;
+                text.appendChild(chip);
             });
 
             card.appendChild(title);
             card.appendChild(text);
-            card.appendChild(removeBtn);
             skillsContainer.appendChild(card);
         });
     }
@@ -327,11 +313,23 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         },
         {
-            title: "AV3 — 2º Semestre FATEC 'Projeto Aerocode' ",
-            description: "Projeto para desenvolver habilidades em 'Tecnicas de programação', criando e desenvolvendo um projeto que gerencie aeronaves e facilite a inserção, desenvolvimento e edição de relatórios.",
-            category: "AV",
-            tech: "GitHub · TypeScript · JavaScript · Next.JS · Prisma · React",
-            image: "assets/AV3 imagem.png",
+            title: "API — 3º Semestre FATEC 'Controle Simplificado dos Motoristas Agregados'",
+            description: "Projeto integrador da equipe RubyFox com o parceiro acadêmico Newelog: sistema para acompanhar viagens, disponibilidade e rentabilidade de motoristas agregados. Back-end em serviços Spring Boot com API Gateway e front em React + TypeScript, em Scrum com 3 sprints (set–nov/2026). Desenvolvi o endpoint de importação de planilhas de manifestos e os indicadores de meses anteriores para a comparação mensal do motorista.",
+            category: "api",
+            tech: "Java · Spring Boot · Maven · PostgreSQL · Supabase · React · TypeScript · Git/GitHub · Figma · Jira",
+            image: "assets/thirdsemester-home.png",
+            alt: "Tela de login do sistema Controle Simplificado dos Motoristas Agregados, com ilustração de caminhão Newe",
+            links: [
+                { text: "Ver no GitHub", href: "https://github.com/FATCK06/ProjectAPI_ThirdSemester", className: "btn small" }
+            ]
+        },
+        {
+            title: "AV3 — 2º Semestre FATEC 'Projeto Aerocode'",
+            description: "Sistema AeroCode para gestão de aeronaves, peças, etapas de produção, testes e funcionários, com geração de relatórios. Front-end em Next.js/React consumindo uma API REST em Express + TypeScript com Prisma e MySQL. Projeto da disciplina de Técnicas de Programação.",
+            category: "web",
+            tech: "Next.js · React · JavaScript · Node.js · Express · TypeScript · Prisma · MySQL",
+            image: "assets/av3-home.png",
+            alt: "Tela inicial de login do sistema AeroCode, com logotipo de avião",
             links: [
                 { text: "Ver no GitHub", href: "https://github.com/Clown0o0/AV3", className: "btn small" }
             ]
@@ -351,21 +349,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const img = document.createElement("img");
             img.src = project.image;
-            img.alt = project.title;
-            img.style.cssText = "width:100%;height:200px;object-fit:cover;";
+            img.alt = project.alt || project.title;
+            img.loading = "lazy";
 
             const title = document.createElement("h3");
             title.textContent = project.title;
 
             const description = document.createElement("p");
-            description.className = "muted";
-            description.style.cssText = "font-size:0.9rem;margin:0 0 8px;";
+            description.className = "project-desc";
             description.textContent = project.description;
 
-            const tech = document.createElement("p");
-            tech.className = "muted";
-            tech.style.cssText = "font-weight:600;font-size:0.85rem;";
-            tech.textContent = "🛠️ " + project.tech;
+            const tech = document.createElement("div");
+            tech.className = "chip-row";
+            project.tech.split(" · ").forEach(item => {
+                const chip = document.createElement("span");
+                chip.className = "chip";
+                chip.textContent = item;
+                tech.appendChild(chip);
+            });
 
             const actions = document.createElement("div");
             actions.className = "project-actions";
