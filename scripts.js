@@ -74,6 +74,9 @@ document.addEventListener('DOMContentLoaded', () => {
             soft_analitica_desc:      "Valido dados e cálculos por conta própria antes de tirar uma conclusão.",
             section_projects:         "Projetos em destaque",
             filter_all:               "Todos",
+            proj_block_context:       "Contexto",
+            proj_block_hard:          "Hard skills",
+            proj_block_soft:          "Soft skills",
             section_links:            "Contato e Currículo",
             links_subtitle:           "Onde me encontrar e meu currículo completo.",
             link_github_desc:         "Repositórios e projetos open source.",
@@ -161,6 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
             soft_analitica_desc:      "I validate data and calculations myself before drawing conclusions.",
             section_projects:         "Featured Projects",
             filter_all:               "All",
+            proj_block_context:       "Context",
+            proj_block_hard:          "Hard skills",
+            proj_block_soft:          "Soft skills",
             section_links:            "Contact & Resume",
             links_subtitle:           "Where to find me, plus my full resume.",
             link_github_desc:         "Repositories and open source projects.",
@@ -297,6 +303,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { pt: "Banana Website", en: "Banana Website" },
             description: { pt: "Site institucional / demonstração hospedado no Vercel. Criado para praticar HTML e CSS com deploy automatizado e integração contínua.", en: "Institutional/demo website hosted on Vercel, built to practice HTML and CSS with automated deployment and continuous integration." },
+            context: { pt: "Projeto pessoal de estudo feito sozinho, fora da faculdade, para praticar a construção de um site do zero até a publicação.", en: "Personal study project built on my own, outside college, to practice building a website from scratch to publication." },
+            hardSkills: { pt: "Estruturação de páginas em HTML, estilização e layout com CSS e publicação com deploy automático no Vercel a partir do GitHub.", en: "Structuring pages in HTML, styling and layout with CSS, and publishing with automatic deployment on Vercel from GitHub." },
+            softSkills: { pt: "Aprendizado autônomo: pesquisei e resolvi sozinho cada etapa, da estrutura ao deploy.", en: "Self-directed learning: I researched and solved each step on my own, from structure to deployment." },
             category: "web",
             tech: "HTML · CSS · Vercel",
             image: "assets/site_da_banana_placeholder.png.png",
@@ -307,6 +316,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { pt: "API de Processamento — Censo SJC", en: "Data Processing API — SJC Census" },
             description: { pt: "Pipeline ETL que coleta, processa e expõe dados do censo de São José dos Campos por meio de uma API desenvolvida em Flask. Projeto do 1º semestre da FATEC.", en: "ETL pipeline that collects, processes and exposes census data for São José dos Campos through a Flask API. FATEC 1st-semester project." },
+            context: { pt: "Projeto integrador do 1º semestre (ago–nov/2025), em equipe de 7 pessoas (RubyFox), com a Secretaria Municipal de Planejamento Urbano de São José dos Campos como cliente. A Secretaria recebia dados brutos do Censo 2022 em relatórios de papel e precisava de painéis online com filtros por região e faixa etária para responder população, vereadores e imprensa. Atuei como Product Owner durante as 3 sprints.", en: "1st-semester integrated project (Aug–Nov 2025), in a 7-person team (RubyFox), with the São José dos Campos Municipal Urban Planning Department as the client. The department received raw 2022 Census data in paper reports and needed online dashboards filtered by region and age group to answer citizens, council members and the press. I was the Product Owner throughout the 3 sprints." },
+            hardSkills: { pt: "Escrita e priorização do backlog do produto e das sprints, definição de DoR e DoD, documentação técnica das sprints e manual do usuário, versionamento no Git/GitHub com commits ligados às tarefas (PAF-xx) e contato com tratamento de dados em Python (Pandas, Flask, Streamlit) e MySQL.", en: "Writing and prioritizing the product and sprint backlogs, defining DoR and DoD, sprint technical documentation and user manual, Git/GitHub versioning with commits linked to tasks (PAF-xx), and hands-on exposure to data processing in Python (Pandas, Flask, Streamlit) and MySQL." },
+            softSkills: { pt: "Comunicação ao traduzir a necessidade da Secretaria em histórias de usuário claras para a equipe; priorização das entregas mais urgentes; liderança e organização no meu primeiro semestre de faculdade.", en: "Communication by turning the department's needs into clear user stories for the team; prioritizing the most urgent deliveries; leadership and organization in my first semester of college." },
             category: "api",
             tech: "Python · Flask · ETL",
             image: "assets/sjc_ponto_turistico.png",
@@ -317,6 +329,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { pt: "API — 2º Semestre FATEC", en: "API — FATEC 2nd Semester" },
             description: { pt: "Projeto integrador do 2º semestre da FATEC, desenvolvido em equipe aplicando metodologia ágil (SCRUM). Solução completa com foco em boas práticas de desenvolvimento e entrega contínua. Atuei como SCRUM MASTER, e parte/desenvolvedor, no projeto de 'Gerenciamento de arquivos' para a empresa Akaer", en: "FATEC 2nd-semester integrated project, developed as a team using agile methodology (Scrum), focused on good development practices and continuous delivery. I served as Scrum Master and developer on the 'File Management' project for Akaer." },
+            context: { pt: "Projeto integrador do 2º semestre (mar–mai/2026), desenvolvido em equipe para a empresa Akaer: uma plataforma web para centralizar, versionar e correlacionar normas aeronáuticas, com níveis de acesso e proteção contra cópia de documentos com direitos pagos. Atuei como Scrum Master nas 3 sprints.", en: "2nd-semester integrated project (Mar–May 2026), built as a team for the company Akaer: a web platform to centralize, version and correlate aeronautical standards, with access levels and copy protection for paid-license documents. I was the Scrum Master across the 3 sprints." },
+            hardSkills: { pt: "Definição do fluxo de branches (GitFlow) e do padrão de commits da equipe, DoR e DoD, acompanhamento do backlog com estimativas por sprint e contato com a stack Next.js, React, Supabase e Tailwind.", en: "Defining the team's branch flow (GitFlow) and commit conventions, DoR and DoD, tracking the backlog with per-sprint estimates, and hands-on exposure to the Next.js, React, Supabase and Tailwind stack." },
+            softSkills: { pt: "Facilitação das cerimônias Scrum, acompanhamento de prazos e remoção de impedimentos, e mediação da comunicação entre Product Owner e desenvolvedores.", en: "Facilitating Scrum ceremonies, tracking deadlines and removing blockers, and mediating communication between the Product Owner and developers." },
             category: "api",
             tech: { pt: "GitHub · SCRUM · Trabalho em Equipe", en: "GitHub · SCRUM · Teamwork" },
             image: "assets/API2.png",
@@ -327,6 +342,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { pt: "API — 3º Semestre FATEC 'Controle Simplificado dos Motoristas Agregados'", en: "API — FATEC 3rd Semester: Owner-Operator Driver Management" },
             description: { pt: "Projeto integrador da equipe RubyFox com o parceiro acadêmico Newelog: sistema para acompanhar viagens, disponibilidade e rentabilidade de motoristas agregados. Back-end em serviços Spring Boot com API Gateway e front em React + TypeScript, em Scrum com 3 sprints (set–nov/2026). Desenvolvi o endpoint de importação de planilhas de manifestos e os indicadores de meses anteriores para a comparação mensal do motorista.", en: "Integrated project by team RubyFox with academic partner Newelog: a system to track trips, availability and profitability of owner-operator drivers. Back-end built as Spring Boot services behind an API Gateway, with a React + TypeScript front-end, developed in Scrum over 3 sprints (Sep–Nov 2026). I built the endpoint for importing manifest spreadsheets and the previous-month indicators used in each driver's monthly comparison." },
+            context: { pt: "Projeto integrador do 3º semestre (set–nov/2026), equipe RubyFox com o parceiro Newelog. A empresa controlava viagens, disponibilidade e rentabilidade dos motoristas agregados por planilhas de manifestos. Atuei no time de desenvolvimento (front e back) ao mesmo tempo em que fazia estágio na área de tecnologia, conciliando faculdade de manhã e estágio à tarde.", en: "3rd-semester integrated project (Sep–Nov 2026), team RubyFox with partner Newelog. The company tracked owner-operator drivers' trips, availability and profitability through manifest spreadsheets. I worked on the development team (front and back) while doing a tech internship, balancing college in the morning and the internship in the afternoon." },
+            hardSkills: { pt: "Back-end em Java/Spring Boot: endpoints de resumo da importação, série mensal e variação em relação ao mês anterior; limpeza e padronização dos dados da planilha, cálculo de indicadores e correção do erro 500 ao importar arquivos sem cabeçalho ou vazios; cálculo da situação e disponibilidade dos motoristas reaproveitando a tabela que já existia no Supabase (PostgreSQL), sem alterar o banco. Front-end em React + TypeScript: dashboard com ranking, filtro por utilização, seletor de período, gráfico de evolução, cards de variação mensal e tour guiado de primeiro acesso. Git com branches por tarefa, Pull Requests revisados e commits no padrão feat(#tarefa).", en: "Java/Spring Boot back-end: endpoints for the import summary, monthly series and month-over-month variation; cleaning and standardizing spreadsheet data, computing indicators and fixing the HTTP 500 error when importing files with no header or no data; computing driver status and availability by reusing the table that already existed in Supabase (PostgreSQL), without changing the database. React + TypeScript front-end: ranking dashboard, utilization filter, period selector, evolution chart, month-over-month cards and a first-access guided tour. Git with per-task branches, reviewed Pull Requests and feat(#task) commit conventions." },
+            softSkills: { pt: "Gestão de tempo ao conciliar faculdade, estágio e projeto; adaptação às restrições do projeto (trabalhar sobre o banco existente sem alterá-lo); colaboração com revisão de código, já que cada Pull Request precisava da aprovação de dois colegas.", en: "Time management while balancing college, internship and the project; adapting to project constraints (building on the existing database without changing it); collaboration through code review, since each Pull Request needed approval from two teammates." },
             category: "api",
             tech: "Java · Spring Boot · Maven · PostgreSQL · Supabase · React · TypeScript · Git/GitHub · Figma · Jira",
             image: "assets/thirdsemester-home.png",
@@ -338,6 +356,9 @@ document.addEventListener('DOMContentLoaded', () => {
         {
             title: { pt: "AV3 — 2º Semestre FATEC 'Projeto Aerocode'", en: "AV3 — FATEC 2nd Semester: Aerocode Project" },
             description: { pt: "Sistema AeroCode para gestão de aeronaves, peças, etapas de produção, testes e funcionários, com geração de relatórios. Front-end em Next.js/React consumindo uma API REST em Express + TypeScript com Prisma e MySQL. Projeto da disciplina de Técnicas de Programação.", en: "AeroCode system for managing aircraft, parts, production stages, tests and employees, with report generation. Next.js/React front-end consuming a REST API built with Express + TypeScript, Prisma and MySQL. Developed for the Programming Techniques course." },
+            context: { pt: "Avaliação AV3 da disciplina de Técnicas de Programação (jun/2026), desenvolvida individualmente: um sistema completo de gestão de produção de aeronaves, entregue dentro do prazo da avaliação.", en: "AV3 assessment for the Programming Techniques course (Jun 2026), built individually: a complete aircraft production management system, delivered within the assessment deadline." },
+            hardSkills: { pt: "Front-end em Next.js/React consumindo uma API REST em Express + TypeScript; modelagem e migrations com Prisma sobre MySQL, com seed de dados iniciais; autenticação de login validada no back-end; geração de relatórios.", en: "Next.js/React front-end consuming an Express + TypeScript REST API; modeling and migrations with Prisma on MySQL, with initial data seeding; login authentication validated on the back-end; report generation." },
+            softSkills: { pt: "Autonomia para planejar e entregar sozinho um sistema full-stack, e comunicação técnica ao documentar no README o passo a passo de instalação, banco e execução.", en: "Autonomy to plan and deliver a full-stack system on my own, and technical communication by documenting installation, database setup and execution step by step in the README." },
             category: "web",
             tech: "Next.js · React · JavaScript · Node.js · Express · TypeScript · Prisma · MySQL",
             image: "assets/av3-home.png",
@@ -398,6 +419,24 @@ document.addEventListener('DOMContentLoaded', () => {
             article.appendChild(img);
             article.appendChild(title);
             article.appendChild(description);
+            const lang = document.body.getAttribute("data-lang") || "pt";
+            const labels = translations[lang] || translations.pt;
+            [
+                ["proj_block_context", project.context],
+                ["proj_block_hard", project.hardSkills],
+                ["proj_block_soft", project.softSkills]
+            ].forEach(([key, value]) => {
+                if (!value) return;
+                const block = document.createElement("div");
+                block.className = "project-block";
+                const heading = document.createElement("h4");
+                heading.textContent = labels[key] || translations.pt[key];
+                const text = document.createElement("p");
+                text.textContent = tr(value);
+                block.appendChild(heading);
+                block.appendChild(text);
+                article.appendChild(block);
+            });
             article.appendChild(tech);
             article.appendChild(actions);
             container.appendChild(article);

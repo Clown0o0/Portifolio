@@ -397,6 +397,9 @@ h4 { font-size: 1.02rem; font-weight: 650; margin: 0 0 8px; }
 }
 .project-card h3 { margin: 20px 22px 8px; font-size: 1.08rem; }
 .project-desc { margin: 0 22px 14px; color: var(--text-soft); font-size: 0.92rem; }
+.project-block { margin: 0 22px 12px; overflow-wrap: anywhere; }
+.project-block h4 { margin: 0 0 4px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.project-block p { margin: 0; color: var(--text-soft); font-size: 0.9rem; }
 .project-card .chip-row { margin: 0 22px; }
 .project-actions {
   margin-top: auto;
